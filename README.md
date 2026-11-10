@@ -2,9 +2,9 @@
 
 ![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue)
 ![License MIT](https://img.shields.io/badge/License-MIT-green)
-![Part of claude-workflow-engine](https://img.shields.io/badge/Part%20of-claude--workflow--engine-orange)
+![Part of ai-native-sdlc-engine](https://img.shields.io/badge/Part%20of-claude--workflow--engine-orange)
 
-A Model Context Protocol (MCP) server that provides policy compliance checking, execution flow tracing, module health inspection, and full system health monitoring for the [claude-workflow-engine](https://github.com/techdeveloper-org/claude-workflow-engine) LangGraph orchestration pipeline. It exposes 11 tools and 2 resources over stdio JSON-RPC transport, enabling Claude Code to enforce pipeline coding standards, track every policy execution in a per-session flow-trace, verify step-by-step compliance across the 14-step execution pipeline, and surface real-time health diagnostics for all registered MCP servers and policy modules.
+A Model Context Protocol (MCP) server that provides policy compliance checking, execution flow tracing, module health inspection, and full system health monitoring for the [ai-native-sdlc-engine](https://github.com/techdeveloper-org/ai-native-sdlc-engine) LangGraph orchestration pipeline. It exposes 11 tools and 2 resources over stdio JSON-RPC transport, enabling Claude Code to enforce pipeline coding standards, track every policy execution in a per-session flow-trace, verify step-by-step compliance across the 14-step execution pipeline, and surface real-time health diagnostics for all registered MCP servers and policy modules.
 
 ---
 
@@ -116,7 +116,7 @@ The server resolves the `policies/` directory relative to the project root (thre
     testing/
 ```
 
-When used as part of claude-workflow-engine, this path resolves automatically. If you use this server standalone, place the `policies/` directory at the expected location or adjust `POLICIES_DIR` in `server.py`.
+When used as part of ai-native-sdlc-engine, this path resolves automatically. If you use this server standalone, place the `policies/` directory at the expected location or adjust `POLICIES_DIR` in `server.py`.
 
 ### State and Log Paths
 
@@ -179,7 +179,7 @@ Example response:
   "name": "Progress Tracking",
   "policy_file": "08-progress-tracking/task-progress-tracking-policy.md",
   "policy_exists": true,
-  "policy_path": "/home/user/claude-workflow-engine/policies/03-execution-system/08-progress-tracking/task-progress-tracking-policy.md",
+  "policy_path": "/home/user/ai-native-sdlc-engine/policies/03-execution-system/08-progress-tracking/task-progress-tracking-policy.md",
   "message": "Step 8 (Progress Tracking) enforced"
 }
 ```
@@ -246,7 +246,7 @@ Example response (abbreviated):
 
 ## Integration with Claude Workflow Engine
 
-This server is one of 13 MCP servers that form the claude-workflow-engine ecosystem. It enforces coding standards and policy compliance at two points in the pipeline:
+This server is one of 13 MCP servers that form the ai-native-sdlc-engine ecosystem. It enforces coding standards and policy compliance at two points in the pipeline:
 
 **Pre-execution (hook mode)**
 
@@ -326,7 +326,7 @@ MIT License. See [LICENSE](LICENSE) for details.
 
 | Repo | Purpose |
 |---|---|
-| [claude-workflow-engine](https://github.com/techdeveloper-org/claude-workflow-engine) | Main LangGraph orchestration pipeline (hosts the `policies/` directory consumed by this server) |
+| [ai-native-sdlc-engine](https://github.com/techdeveloper-org/ai-native-sdlc-engine) | Main LangGraph orchestration pipeline (hosts the `policies/` directory consumed by this server) |
 | [mcp-base](https://github.com/techdeveloper-org/mcp-base) | Shared base package (`MCPResponse`, `AtomicJsonStore`, `mcp_tool_handler`) copied into `base/` |
 | [mcp-session-mgr](https://github.com/techdeveloper-org/mcp-session-mgr) | Session lifecycle management — session IDs resolved by this server for flow-trace writes |
 | [mcp-pre-tool-gate](https://github.com/techdeveloper-org/mcp-pre-tool-gate) | Pre-tool validation that calls this server to check enforcement status before each tool call |
